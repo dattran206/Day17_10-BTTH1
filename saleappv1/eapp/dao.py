@@ -1,5 +1,8 @@
-from eapp.models import Category, Product
+from click import password_option
+
+from eapp.models import Category, Product, User
 from eapp  import app
+import hashlib
 def load_categories():
     return Category.query.order_by('id').all()
 
@@ -19,3 +22,8 @@ def load_products(kw=None, cate_id=None, page=1):
 
 def count_product():
     return Product.query.count()
+
+def authenticate(username, password):
+    password = str(hashlib.md5(password.strip().encode('utf-8')).hexdigest())
+
+    return User.query.filter(User.username==username.strip(), User.password==password).first()

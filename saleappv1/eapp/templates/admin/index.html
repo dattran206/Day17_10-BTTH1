@@ -2,14 +2,14 @@
 
 {% block body %}
 <h1 class ="text-success text-center mt-1">Dang Nhap Admin</h1>
-<form action="/action_page.php">
+<form method="post" action="/login">
   <div class="mb-3 mt-3">
     <label for="email" class="form-label">Email:</label>
-    <input type="email" class="form-control" id="email" placeholder="Enter email" name="email">
+    <input type="email" class="form-control" id="email" placeholder="ten dang nhap" name="username">
   </div>
   <div class="mb-3">
     <label for="pwd" class="form-label">Password:</label>
-    <input type="password" class="form-control" id="pwd" placeholder="Enter password" name="pswd">
+    <input type="password" class="form-control" id="pwd" placeholder="Enter password" name="password">
   </div>
   <div class="form-check mb-3">
     <label class="form-check-label">
