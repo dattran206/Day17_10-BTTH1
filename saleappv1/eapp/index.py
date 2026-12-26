@@ -1,6 +1,6 @@
 
 import math
-from flask import render_template, request, redirect
+from flask import render_template, request, redirect, session
 from unicodedata import category
 
 from eapp import app, dao
@@ -34,7 +34,35 @@ def login_process():
 def register_view():
     return render_template('register.html')
 
+
+@app.route('/api/carts', methods=['post'])
+def add_to_cart():
+    '''
+        {
+            "1": {
+            "name":"ABC"
+            "price":123
+            "quantity":1
+        },  "2": {
+            "name":"ABC"
+            "price":123
+            "quantity":1
+        }
+
+    '''
+    cart = session.get('cart')
+    if not cart:
+        cart = {}
+    id = str(request.json.get('id'))
+    print(request.json)
+    return {
+        'total_amount':0,
+        'total_quantity':0
+    }
+
+
 @app.context_processor
+
 def common_responses():
 
 
