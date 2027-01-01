@@ -1,3 +1,12 @@
+function updateUI(data) {
+     let elements = document.getElementsByClassName('cart-counter');
+    for (let e of elements)
+        e.innerText = data.total_quantity;
+    elements = document.getElementsByClassName('cart-amount');
+    for (let e of elements)
+        e.innerText = data.total_amount.toLocaleString('en');
+}
+
 function addToCart(id, name, price){
     fetch('/api/carts', {
         method: 'post',
@@ -11,6 +20,36 @@ function addToCart(id, name, price){
         }
     }).then(res => res.json()).then(data =>{
     console.info(data);
+    let elements = document.getElementsByClassName('cart-counter');
+    for (let e of elements)
+        e.innerText = data.total_quantity;
     })
+}
 
+function updateCart(id, obj) {
+    fetch(`/api/carts/${id}`, {
+        method: 'put',
+        body: JSON.stringify({
+            'quantity': obj.value
+        }),
+        headers: {
+            'Content-Type': 'application/json'
+        }
+    }).then(res => res.json()).then(data =>{
+        updateUI(data);
+    })
+}
+
+function deleteCart(id){
+    if (confirm("ban chac chan xoa khong") == true){
+
+        fetch(`/api/carts/${id}`, {
+            method: 'delete',
+        }).then(res => res.json()).then(data =>{
+            updateUI(data);
+
+            let e = document.getElementById(`cart${id}`);
+            e.style.display = "none";
+        });
+    }
 }

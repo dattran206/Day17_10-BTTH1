@@ -3,7 +3,7 @@ import math
 from flask import render_template, request, redirect, session
 from unicodedata import category
 
-from eapp import app, dao
+from eapp import app, dao, utils
 
 
 @app.route('/')
@@ -35,6 +35,11 @@ def register_view():
     return render_template('register.html')
 
 
+@app.route('/cart')
+def cart():
+    return render_template('cart.html')
+
+
 @app.route('/api/carts', methods=['post'])
 def add_to_cart():
     '''
@@ -54,19 +59,46 @@ def add_to_cart():
     if not cart:
         cart = {}
     id = str(request.json.get('id'))
-    print(request.json)
-    return {
-        'total_amount':0,
-        'total_quantity':0
-    }
+    if id in cart:
+        cart[id]['quantity'] += 1
+    else:
+        cart[id] = {
+            "id": id,
+            "name": request.json.get('name'),
+            "price": request.json.get('price'),
+            "quantity": 1
+        }
+
+    session['cart'] = cart
+    return utils.count_cart(cart)
+
+
+@app.route('/api/carts/<product_id>', methods=['put'])
+def update_cart(product_id):
+    cart = session.get('cart')
+
+    if cart and product_id in cart:
+        cart[product_id]['quantity'] = int(request.json.get('quantity', cart[product_id]['quantity']))
+
+        session['cart'] = cart
+    return utils.count_cart(cart)
+
+
+@app.route('/api/carts/<product_id>', methods=['delete'])
+def delete_cart(product_id):
+    cart = session.get('cart')
+
+    if cart and product_id in cart:
+        del cart[product_id]
+
+        session['cart'] = cart
+    return utils.count_cart(cart)
 
 
 @app.context_processor
-
 def common_responses():
-
-
     return {
+        'carts': utils.count_cart(session.get('cart')),
         'categories': dao.load_categories()
     }
 

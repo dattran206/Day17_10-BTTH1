@@ -1,0 +1,47 @@
+
+{% extends 'layout/base.html' %}
+
+{% block title %}Gio hang{% endblock %}
+
+{% block content %}
+<h1 class="text-center text-success mt-2">Giỏ Hàng</h1>
+
+{% if 'cart' in session %}
+<table class="table">
+    <tr>
+        <th>id</th>
+        <th>Tên sản phẩm</th>
+        <th>Đơn giá</th>
+        <th>Số lượng</th>
+        <th></th>
+    </tr>
+
+    {% for c in session['cart'].values() %}
+    <tr id ="cart{{ c.id}}">
+        <td>{{ c.id }}</td>
+        <td>{{ c.name }}</td>
+        <td>{{ "{:,.0f}".format(c.price) }} VND</td>
+        <td>
+            <input type="number" value="{{ c.quantity }}" class="form-control" onblur= "updateCart('{{ c.id }}', this)"/>
+        </td>
+        <td>
+            <button class="btn btn-danger" onclick="deleteCart( '{{ c.id}}')">&times;</button>
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+
+<div class = "alert alert-info mt-2">
+    <h4>Tong tien: <span class="cart-couter">{{ "{:,.0f}".format(carts.total_amount) }} </span>VND</h4>
+    <h4>Tong san pham: <span class="cart-couter">{{ carts.total_quantity}}</span></h4>
+</div>
+
+<button class="btn btn-success">Thanh Toan</button>
+
+{% else %}
+<div class="alert alert-warning mt-2">
+    Không có sản phẩm nào trong giỏ
+</div>
+{% endif %}
+
+{% endblock %}
